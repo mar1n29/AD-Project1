@@ -30,6 +30,17 @@ npm run build
 npm run preview
 ```
 
+Helper: automate SSH key setup & push
+-----------------------------------
+If you want a small helper that generates an SSH key (if missing), adds it to the agent, copies the public key to the clipboard, and attempts to push the repo to GitHub, run:
+
+```powershell
+.\scripts\push_to_github.ps1
+```
+
+The script will prompt you to paste the public key into GitHub (Settings → SSH and GPG keys) before continuing the push.
+
+
 Notes
 - Deploy to Vercel by connecting the repository and setting the root to the project. Do not use Next.js for this project.
 - Commit history should include regular commits for grading.
