@@ -2,7 +2,7 @@ import React from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 export default function Cart({ cart, updateQty, removeItem }) {
-  const subtotal = cart.reduce((s,p)=>s + p.price * p.qty, 0)
+  const subtotal = cart.reduce((s, p) => s + p.price * p.qty, 0)
   const navigate = useNavigate()
   return (
     <div className="cart-shell container">
@@ -20,8 +20,8 @@ export default function Cart({ cart, updateQty, removeItem }) {
                   <div className="ci-meta">
                     <span className="ci-price">${item.price}</span>
                     <label className="qty-label">Qty</label>
-                    <input className="qty-input" type="number" min="0" value={item.qty} onChange={e=>updateQty(item.id, Number(e.target.value))} />
-                    <button className="btn btn-remove" onClick={()=>removeItem(item.id)}>Remove</button>
+                    <input className="qty-input" type="number" min="0" value={item.qty} onChange={e => updateQty(item.id, Number(e.target.value))} />
+                    <button className="btn btn-remove" onClick={() => removeItem(item.id)}>Remove</button>
                   </div>
                 </div>
               </div>
@@ -30,7 +30,7 @@ export default function Cart({ cart, updateQty, removeItem }) {
           <aside className="summary">
             <div className="summary-row">Subtotal: <strong>${subtotal}</strong></div>
             <Link to="/checkout" className="btn">Proceed to Checkout</Link>
-           
+
           </aside>
         </div>
       )}
